@@ -92,13 +92,14 @@
         <input id="path" type="text" value="config.json" />
       </div>
     </div>
-    <label>رمز GitHub (fine-grained token بصلاحية Contents: Read and write على هذا المستودع فقط)</label>
-    <input id="token" type="password" placeholder="github_pat_..." autocomplete="off" />
-    <p class="hint">الرمز يتخزن في متصفحك فقط (localStorage) ومش بيتبعت لأي مكان غير api.github.com. اعمل واحد من GitHub → Settings → Developer settings → Fine-grained tokens، وحدد المستودع <b>baseera-config</b> وصلاحية <b>Contents: Read and write</b>.</p>
+    <label>كلمة سر لوحة التحكم</label>
+    <input id="pw" type="password" placeholder="••••••••" autocomplete="current-password" />
+    <p class="hint">كلمة السر بتتأكد على السيرفر، ومفتاح GitHub محفوظ هناك ومش بيوصل للمتصفح.</p>
     <div class="actions">
-      <button class="primary" id="load">تحميل الإعدادات</button>
+      <button class="primary" id="login">دخول</button>
+      <button id="load">تحميل الإعدادات</button>
       <button id="save">حفظ التغييرات</button>
-      <button class="ghost tiny" id="forget">نسيان الرمز</button>
+      <button class="ghost tiny" id="forget">خروج</button>
     </div>
     <div class="status" id="status"></div>
   </div>
@@ -157,64 +158,51 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
-const LS = { token: 'baseera_admin_token', repo: 'baseera_admin_repo' };
+const SS = 'baseera_admin_pw';
 let cfg = { welcome: {}, banners: [], announcements: [], update: {} };
 let sha = null;
 
 const status = (msg, kind) => { const el = $('status'); el.textContent = msg || ''; el.className = 'status' + (kind ? ' ' + kind : ''); };
+const pw = () => sessionStorage.getItem(SS) || $('pw').value.trim();
 
-$('token').value = localStorage.getItem(LS.token) || '';
-$('repo').value = localStorage.getItem(LS.repo) || 'HemaTechno/baseera-config';
-
-function api(path) { return `https://api.github.com/repos/${$('repo').value.trim()}${path}`; }
 function headers() {
-  const t = $('token').value.trim();
-  if (!t) throw new Error('محتاج رمز GitHub الأول');
-  return { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
+  const p = pw();
+  if (!p) throw new Error('سجّل الدخول الأول');
+  return { 'x-admin-password': p, 'Content-Type': 'application/json' };
 }
-const b64enc = (s) => btoa(unescape(encodeURIComponent(s)));
-const b64dec = (s) => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+
+async function login() {
+  const p = $('pw').value.trim();
+  if (!p) return status('اكتب كلمة السر', 'err');
+  try {
+    status('جاري التحقق…');
+    const r = await fetch('/api/save', { method: 'GET', headers: { 'x-admin-password': p } });
+    if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.error || 'كلمة السر غلط'); }
+    sessionStorage.setItem(SS, p);
+    status('تم الدخول', 'ok');
+  } catch (e) { sessionStorage.removeItem(SS); status(e.message, 'err'); }
+}
 
 async function load() {
   try {
     status('جاري التحميل…');
-    const t = $('token').value.trim();
-    const branch = $('branch').value.trim();
-    const path = $('path').value.trim();
-    let data;
-    if (t) {
-      const res = await fetch(api(`/contents/${path}?ref=${branch}`), { headers: headers() });
-      if (!res.ok) throw new Error('GitHub رفض الطلب (' + res.status + ')');
-      const j = await res.json();
-      sha = j.sha;
-      data = JSON.parse(b64dec(j.content));
-    } else {
-      const res = await fetch(`https://raw.githubusercontent.com/${$('repo').value.trim()}/${branch}/${path}?t=${Date.now()}`);
-      if (!res.ok) throw new Error('تعذّر تحميل الملف (' + res.status + ')');
-      data = await res.json();
-    }
+    const res = await fetch(`/config.json?t=${Date.now()}`);
+    if (!res.ok) throw new Error('تعذّر تحميل الملف (' + res.status + ')');
+    const data = await res.json();
     cfg = { welcome: {}, banners: [], announcements: [], update: {}, ...data };
     cfg.banners = cfg.banners || [];
     cfg.announcements = cfg.announcements || [];
-    localStorage.setItem(LS.token, $('token').value.trim());
-    localStorage.setItem(LS.repo, $('repo').value.trim());
     render();
-    status('تم التحميل' + (sha ? ' — جاهز للحفظ' : ''), 'ok');
+    status('تم التحميل', 'ok');
   } catch (e) { status(e.message, 'err'); }
 }
 
 async function save() {
   try {
     status('جاري الحفظ…');
-    const body = JSON.stringify(cfg, null, 2) + '\n';
-    const res = await fetch(api(`/contents/${$('path').value.trim()}`), {
-      method: 'PUT',
-      headers: headers(),
-      body: JSON.stringify({ message: 'config update from admin panel', content: b64enc(body), sha: sha || undefined, branch: $('branch').value.trim() }),
-    });
-    if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error('فشل الحفظ (' + res.status + ') ' + (e.message || '')); }
-    const j = await res.json();
-    sha = j.content ? j.content.sha : sha;
+    const res = await fetch('/api/save', { method: 'POST', headers: headers(), body: JSON.stringify(cfg) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(j.error || ('فشل الحفظ (' + res.status + ')'));
     status('تم الحفظ. التطبيق هيلاحظ التغيير عند أول اتصال بالإنترنت.', 'ok');
   } catch (e) { status(e.message, 'err'); }
 }
@@ -309,7 +297,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 /* ---------- wiring ---------- */
 $('load').onclick = load;
 $('save').onclick = save;
-$('forget').onclick = () => { localStorage.removeItem(LS.token); $('token').value = ''; status('تم نسيان الرمز من المتصفح', 'ok'); };
+$('login').onclick = login;
+$('forget').onclick = () => { sessionStorage.removeItem(SS); $('pw').value = ''; status('تم تسجيل الخروج', 'ok'); };
 $('add-banner').onclick = () => {
   cfg.banners.push({ id: 'b' + Date.now(), title: '', text: '', bg: '#0F5C4D', fg: '#FFFFFF', icon: '🕌', link: '', linkLabel: 'المزيد', on: true });
   renderBanners();
