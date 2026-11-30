@@ -16,6 +16,17 @@
       "link": "",
       "linkLabel": "",
       "on": true
+    },
+    {
+      "id": "b1796073906458",
+      "title": "صدقه جاريه لي ولي ابي و امي ",
+      "text": "مجاني تمام بدون اي اعلانات ",
+      "bg": "#0F5C4D",
+      "fg": "#FFFFFF",
+      "icon": "🕌",
+      "link": "https://baseera-config.vercel.app",
+      "linkLabel": "المزيد",
+      "on": true
     }
   ],
   "announcements": [],
