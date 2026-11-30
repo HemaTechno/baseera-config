@@ -29,7 +29,15 @@
       "on": true
     }
   ],
-  "announcements": [],
+  "announcements": [
+    {
+      "id": "a1796073943152",
+      "title": "Tst",
+      "body": "Tst",
+      "date": "2026-11-30",
+      "notify": true
+    }
+  ],
   "update": {
     "versionCode": 109,
     "versionName": "1.1.109",
