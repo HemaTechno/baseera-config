@@ -32,6 +32,16 @@ module.exports = async (req, res) => {
     const gj = await g.json();
     if (!g.ok) return res.status(502).json({ error: 'GitHub: ' + (gj.message || g.status) });
 
+    // Never let a stale admin page roll the published version backwards.
+    let current = {};
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/config.json?t=${Date.now()}`);
+      if (r.ok) current = await r.json();
+    } catch {}
+    const curVc = (current && current.update && Number(current.update.versionCode)) || 0;
+    const newVc = (body && body.update && Number(body.update.versionCode)) || 0;
+    if (curVc > newVc) body.update = { ...(body.update || {}), versionCode: current.update.versionCode, versionName: current.update.versionName || body.update?.versionName };
+
     const text = JSON.stringify(body, null, 2) + '\n';
     const put = await fetch(api, {
       method: 'PUT',
