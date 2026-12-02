@@ -29,15 +29,7 @@
       "on": true
     }
   ],
-  "announcements": [
-    {
-      "id": "a1796073943152",
-      "title": "Tst",
-      "body": "Tst",
-      "date": "2026-11-30",
-      "notify": true
-    }
-  ],
+  "announcements": [],
   "update": {
     "versionCode": 158,
     "versionName": "1.1.158",
