@@ -24,8 +24,8 @@
       "bg": "#0F5C4D",
       "fg": "#FFFFFF",
       "icon": "🕌",
-      "link": "https://baseera-config.vercel.app",
-      "linkLabel": "المزيد",
+      "link": "",
+      "linkLabel": "",
       "on": true
     }
   ],
