@@ -31,10 +31,10 @@
   ],
   "announcements": [],
   "update": {
-    "versionCode": 175,
-    "versionName": "1.1.175",
+    "versionCode": 177,
+    "versionName": "1.1.177",
     "apkUrl": "https://github.com/HemaTechno/baseera-config/releases/download/apk/Baseera.apk",
-    "apkUrlVersioned": "https://github.com/HemaTechno/baseera-config/releases/download/apk/Baseera-1.1.175.apk",
+    "apkUrlVersioned": "https://github.com/HemaTechno/baseera-config/releases/download/apk/Baseera-1.1.177.apk",
     "notes": "تحديث جديد من بصيرة",
     "force": false
   }
