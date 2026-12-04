@@ -109,6 +109,7 @@
     <button class="tab" data-tab="ann">الإعلانات والإشعارات</button>
     <button class="tab" data-tab="update">التحديث</button>
     <button class="tab" data-tab="welcome">شاشة الترحيب</button>
+    <button class="tab" data-tab="stats">الإحصائيات</button>
   </div>
 
   <div class="card" id="tab-banners">
@@ -154,6 +155,17 @@
     <label>النص</label>
     <textarea id="w-body"></textarea>
     <p class="hint">لو غيّرت المعرّف، الشاشة هتظهر تاني لكل المستخدمين.</p>
+  </div>
+
+  <div class="card hidden" id="tab-stats">
+    <h2><span class="dot"></span> الإحصائيات</h2>
+    <div class="row c2">
+      <div><label>تحميلات ملفات التطبيق</label><div id="s-dl" style="font-size:28px;font-weight:700;padding:6px 0">—</div></div>
+      <div><label>تثبيتات (أجهزة فتحت التطبيق)</label><div id="s-in" style="font-size:28px;font-weight:700;padding:6px 0">—</div></div>
+    </div>
+    <div id="s-ver"></div>
+    <p class="hint">التحميلات من عدّاد GitHub لكل نسخة. التثبيتات بتُحسب بمعرّف عشوائي مجهول بيتبعت مرة واحدة أول ما التطبيق يفتح، ومفيش أي بيانات شخصية. العدد بيبدأ من النسخة اللي فيها العدّاد.</p>
+    <div class="actions"><button id="s-refresh">تحديث الأرقام</button></div>
   </div>
 </div>
 
@@ -296,8 +308,42 @@ function render() { renderBanners(); renderAnns(); renderUpdate(); renderWelcome
 
 const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
+/* ---------- stats ---------- */
+const num = (n) => (Number(n) || 0).toLocaleString('en-US');
+
+async function loadStats() {
+  $('s-dl').textContent = '…';
+  $('s-in').textContent = '…';
+  $('s-ver').innerHTML = '';
+
+  let downloads = null;
+  try {
+    const r = await fetch('https://api.github.com/repos/HemaTechno/baseera-config/releases/tags/apk');
+    const j = await r.json();
+    const assets = (j.assets || []).filter((a) => /^Baseera-1\.1\.\d+\.apk$/.test(a.name));
+    downloads = assets.reduce((sum, a) => sum + (a.download_count || 0), 0);
+    $('s-dl').textContent = num(downloads);
+    assets.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
+    const rows = assets.slice(0, 6).map((a) => '<tr><td>' + esc(a.name.replace('Baseera-', '').replace('.apk', '')) + '</td><td>' + num(a.download_count) + '</td></tr>').join('');
+    $('s-ver').innerHTML = '<table style="width:100%;margin-top:10px;border-collapse:collapse"><tr><td style="opacity:.6">آخر النسخ</td><td style="opacity:.6">تحميلات</td></tr>' + rows + '</table>';
+  } catch (e) { $('s-dl').textContent = '—'; }
+
+  try {
+    const r = await fetch('/api/ping', { headers: { 'x-admin-password': pw() } });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ('فشل (' + r.status + ')'));
+    $('s-in').textContent = num(j.total);
+    const vs = Object.entries(j.versions || {}).sort((a, b) => String(b[0]).localeCompare(String(a[0]))).slice(0, 6);
+    if (vs.length) {
+      $('s-ver').innerHTML += '<table style="width:100%;margin-top:14px;border-collapse:collapse"><tr><td style="opacity:.6">النسخة</td><td style="opacity:.6">تثبيتات</td></tr>' +
+        vs.map(([k, v]) => '<tr><td>' + esc(k) + '</td><td>' + num(v) + '</td></tr>').join('') + '</table>';
+    }
+  } catch (e) { $('s-in').textContent = '—'; status(e.message, 'err'); }
+}
+
 /* ---------- wiring ---------- */
 $('load').onclick = load;
+$('s-refresh').onclick = loadStats;
 $('save').onclick = save;
 $('login').onclick = login;
 $('forget').onclick = () => { sessionStorage.removeItem(SS); $('pw').value = ''; status('تم تسجيل الخروج', 'ok'); };
@@ -316,7 +362,8 @@ document.querySelectorAll('.tab').forEach((t) => {
   t.onclick = () => {
     document.querySelectorAll('.tab').forEach((x) => x.classList.remove('on'));
     t.classList.add('on');
-    ['banners', 'ann', 'update', 'welcome'].forEach((k) => $('tab-' + k).classList.toggle('hidden', k !== t.dataset.tab));
+    ['banners', 'ann', 'update', 'welcome', 'stats'].forEach((k) => $('tab-' + k).classList.toggle('hidden', k !== t.dataset.tab));
+    if (t.dataset.tab === 'stats') loadStats();
   };
 });
 
