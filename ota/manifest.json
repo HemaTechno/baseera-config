@@ -1,12 +1,12 @@
 {
-  "id": "afff49e4-771c-8400-121c-64cb44b3dd06",
-  "createdAt": "2026-12-04T07:16:20.792Z",
+  "id": "b079cb17-e7ca-827c-d2c5-29659bb1a118",
+  "createdAt": "2026-12-04T07:52:33.300Z",
   "runtimeVersion": "dev1",
   "launchAsset": {
     "key": "bundle",
     "contentType": "application/javascript",
-    "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/index-73249ee5517ef3ef82adfbff210fddba.hbc",
-    "hash": "r_9J5HcchAASHGTLRLPdBpV3Yg9QOUuJofkXhaiOf3k"
+    "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/index-876e6a10f7247719c3fc0829db140ba9.hbc",
+    "hash": "sHnLF-fKgnzSxSllm7GhGMD7XGA_KJz17VWmjWv3mPs"
   },
   "assets": [
     {
@@ -210,7 +210,7 @@
       "fileExtension": "json",
       "contentType": "application/json",
       "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/metadata.json",
-      "hash": "M6bBQXOhKtZbQ4GKYroJxT0qFGysZwbhqw3mWZCB4UA"
+      "hash": "Wo7bEeOTPLCpNx4qiGBo6dVZKSmZOeF1UV4_Qseaxt4"
     }
   ],
   "metadata": {},
