@@ -138,7 +138,8 @@
     <input id="u-url" type="text" />
     <label>ملاحظات التحديث</label>
     <input id="u-notes" type="text" />
-    <label><input id="u-force" type="checkbox" style="width:auto;margin-inline-end:8px" /> تحديث إجباري</label>
+    <label><input id="u-show" type="checkbox" style="width:auto;margin-inline-end:8px" /> إظهار رسالة التحديث للأشخاص</label>
+    <label><input id="u-force" type="checkbox" style="width:auto;margin-inline-end:8px" /> تحديث إجباري (مش بيتقفل)</label>
     <p class="hint">التطبيق بيقارن رقم الإصدار ده برقم النسخة المثبتة، وبيعرض التحديث لو الرقم أعلى.</p>
   </div>
 
@@ -281,6 +282,7 @@ function renderUpdate() {
   $('u-url').value = u.apkUrl || '';
   $('u-notes').value = u.notes || '';
   $('u-force').checked = !!u.force;
+  $('u-show').checked = u.enabled !== false;
 }
 function renderWelcome() {
   const w = cfg.welcome || (cfg.welcome = {});
@@ -323,6 +325,7 @@ $('u-vn').oninput = (e) => { cfg.update.versionName = e.target.value; };
 $('u-url').oninput = (e) => { cfg.update.apkUrl = e.target.value; };
 $('u-notes').oninput = (e) => { cfg.update.notes = e.target.value; };
 $('u-force').onchange = (e) => { cfg.update.force = e.target.checked; };
+$('u-show').onchange = (e) => { cfg.update.enabled = e.target.checked; };
 $('w-id').oninput = (e) => { cfg.welcome.id = e.target.value; };
 $('w-title').oninput = (e) => { cfg.welcome.title = e.target.value; };
 $('w-body').oninput = (e) => { cfg.welcome.body = e.target.value; };
