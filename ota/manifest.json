@@ -1,0 +1,220 @@
+{
+  "id": "224b9b52-9470-c873-7b5f-c6fb40b0dda7",
+  "createdAt": "2026-12-04T06:02:00.384Z",
+  "runtimeVersion": "dev1",
+  "launchAsset": {
+    "key": "bundle",
+    "contentType": "application/javascript",
+    "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/index-8ac5d217f23fd3b1fa139ed3734aa008.hbc",
+    "hash": "IkubUpRwyHN7X8b7QLDdpxUgaDaWKoYANNEL3W4ge58"
+  },
+  "assets": [
+    {
+      "key": "02bc1fa7c0313217bde2d65ccbff40c9",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/02bc1fa7c0313217bde2d65ccbff40c9",
+      "hash": "_6fuRbdkBbpzkhSVAI99aMneY5X0tpQdsGNGX244IyA"
+    },
+    {
+      "key": "069d99eb1fa6712c0b9034a58c6b57dd",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/069d99eb1fa6712c0b9034a58c6b57dd",
+      "hash": "UwD1C-NlnRfYzuho7E5sDT9OiZRP1YmdPCD2p2egRfU"
+    },
+    {
+      "key": "0747a1317bbe9c6fc340b889ef8ab3ae",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/0747a1317bbe9c6fc340b889ef8ab3ae",
+      "hash": "IyXFOnPlTEOMu8YN_92LUT1HG6QuL1ZxPvQEuV4Mofw"
+    },
+    {
+      "key": "0a328cd9c1afd0afe8e3b1ec5165b1b4",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/0a328cd9c1afd0afe8e3b1ec5165b1b4",
+      "hash": "mtuMXvypMuK3MrKT2oE70uMZUiYwVrzp4lF_7A8LanY"
+    },
+    {
+      "key": "1190ab078c57159f4245a328118fcd9a",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/1190ab078c57159f4245a328118fcd9a",
+      "hash": "y9-SE-VfZcSNB2rNhCO3ya7k8bgRAf9slaOMTNioZGE"
+    },
+    {
+      "key": "1b3316fc2a5fcbf64daf3246b01ba6e4",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/1b3316fc2a5fcbf64daf3246b01ba6e4",
+      "hash": "Ri0gSCNxGAHjJLAyppKHw7FBDhiRKDmavFKB7NfQ3G4"
+    },
+    {
+      "key": "267d181375a47a4cfee661846f4da62e",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/267d181375a47a4cfee661846f4da62e",
+      "hash": "AWT1mVtIdqPX_RmOhY7e6XpLj5ouBiVHM8Y1b1QaMEM"
+    },
+    {
+      "key": "286d67d3f74808a60a78d3ebf1a5fb57",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/286d67d3f74808a60a78d3ebf1a5fb57",
+      "hash": "XQdeDCh8T0RBtbXI_H6lzSfBG7YX7OoJdVlVvLGIkIM"
+    },
+    {
+      "key": "35ba0eaec5a4f5ed12ca16fabeae451d",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/35ba0eaec5a4f5ed12ca16fabeae451d",
+      "hash": "hM9es7ICUPaeDkczvrTaX0F_BoKJKlrRteYlcHU8IbE"
+    },
+    {
+      "key": "3cd68ccdb8938e3711da2e8831b85493",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/3cd68ccdb8938e3711da2e8831b85493",
+      "hash": "yGu0he7mh-BsUA_EI09RpnhLRTDCrhHQx2SBEQvOMQU"
+    },
+    {
+      "key": "4403c6117ec30c859bc95d70ce4a71d3",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/4403c6117ec30c859bc95d70ce4a71d3",
+      "hash": "unIvskv_CkxS5lbN8gXerFxd-F5briv20wcTvVDG1fc"
+    },
+    {
+      "key": "4d45d3fdacfd15f9d921be774435d7e6",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/4d45d3fdacfd15f9d921be774435d7e6",
+      "hash": "vM6Pd54gPHCBJOYru2x1DMhvPb19kNAijEqs16r1dIM"
+    },
+    {
+      "key": "5234512374938846cdee16b0f3d0f378",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/5234512374938846cdee16b0f3d0f378",
+      "hash": "KB_5nDch9_rgI9pwwS4uQOm3crms2vjXOcauj9KzPRw"
+    },
+    {
+      "key": "61ca7e64b7d605716c57706cef640b9a",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/61ca7e64b7d605716c57706cef640b9a",
+      "hash": "0Dpc16Zu8QxRR5FvnVh4stCgpa1G9AWjHNmWfvqlWv0"
+    },
+    {
+      "key": "7733a03094466c1279ad8d71a2a64256",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/7733a03094466c1279ad8d71a2a64256",
+      "hash": "VUyqr__aRW5ZEpuy3xe9fV26ZJOVe5J1zrzhUAjNRp4"
+    },
+    {
+      "key": "778ffc9fe8773a878e9c30a6304784de",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/778ffc9fe8773a878e9c30a6304784de",
+      "hash": "i2Gkx-9w3JJ1PwSUl2SC9m_UFQ7CPfx3KrZeEDc6-lU"
+    },
+    {
+      "key": "78c625386b4d0690b421eb0fc78f7b9c",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/78c625386b4d0690b421eb0fc78f7b9c",
+      "hash": "0FydMNefRaeOVYWi5-xnxqBqiD3ZE34dUFnoyHszznY"
+    },
+    {
+      "key": "80e27416f9c6f1050264dd6ff3dc42e5",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/80e27416f9c6f1050264dd6ff3dc42e5",
+      "hash": "On3XJ6DEPaKMwwvgrfiXT-6u7YZxkNlJ0y5q8dcTkj4"
+    },
+    {
+      "key": "940b9a0e46485ff92ee220ed4ec242a4",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/940b9a0e46485ff92ee220ed4ec242a4",
+      "hash": "4qR2RHYtFr37bTPg2NuMb_ML6uhBUO9acFMWu9gpRVw"
+    },
+    {
+      "key": "9685c587b2cb9678a1ee66e392021933",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/9685c587b2cb9678a1ee66e392021933",
+      "hash": "EXkx2ak2xJiBbkkyNd99oQ0FeueK3Bxn02-72W2T1jU"
+    },
+    {
+      "key": "9b92ee8bc670b11a7f87f03b57aa1007",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/9b92ee8bc670b11a7f87f03b57aa1007",
+      "hash": "Sml-0fZw65FVkqwEYzyDZa6kHmGi1ZYFiYoSXu5ELp8"
+    },
+    {
+      "key": "ab61f0dde312b4f0b8b11ada99026373",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/ab61f0dde312b4f0b8b11ada99026373",
+      "hash": "WXvVUC5Zl75EFOTJyIg0sw_zeEJQyE8gvOKyDlPr1Gc"
+    },
+    {
+      "key": "aff2c65b39a296d4f7e96d0f58169170",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/aff2c65b39a296d4f7e96d0f58169170",
+      "hash": "q1YT0s5w-mfFkm6DE1NmSUUZn8GV-m_nbF_jzsRS4xo"
+    },
+    {
+      "key": "c3273c9e5321f20d1e42c2efae2578c4",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/c3273c9e5321f20d1e42c2efae2578c4",
+      "hash": "bI8Rv9HH4idp3BNcFuzQ4FO7VVVNqIuWEdnPcdEhNvE"
+    },
+    {
+      "key": "c79c3606a1cf168006ad3979763c7e0c",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/c79c3606a1cf168006ad3979763c7e0c",
+      "hash": "kGZm3WiTRq2iMs42ia3vkHtCV_obWT8DY40rlJf2SIQ"
+    },
+    {
+      "key": "d84e297c3b3e49a614248143d53e40ca",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/d84e297c3b3e49a614248143d53e40ca",
+      "hash": "sbwYEMoj4sOM12lxxDWR1yYWEGEkDYt5KwV1cZbdtSg"
+    },
+    {
+      "key": "d8e7601e3df962f83c62371ac14964d8",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/d8e7601e3df962f83c62371ac14964d8",
+      "hash": "xOVOagp95jaqFTN4-8YupKQWlb_t-Af5Dfexj_1zP2c"
+    },
+    {
+      "key": "f36223390481fdcdd0f763436b39c63a",
+      "fileExtension": "",
+      "contentType": "application/octet-stream",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/f36223390481fdcdd0f763436b39c63a",
+      "hash": "b2EUEicKEyu6yDjaklnUxoVptBdfOzuPo_o2owtW2rk"
+    },
+    {
+      "key": "metadata",
+      "fileExtension": "json",
+      "contentType": "application/json",
+      "url": "https://github.com/HemaTechno/baseera-config/releases/download/ota/metadata.json",
+      "hash": "vCmRxtE6CSnKB5vjuFIChpw_mi673zwnULKH9bwWHIY"
+    }
+  ],
+  "metadata": {},
+  "extra": {
+    "scopeKey": "https://raw.githubusercontent.com"
+  }
+}
