@@ -33,9 +33,10 @@
   "update": {
     "versionCode": 198,
     "versionName": "1.1.198",
-    "apkUrl": "https://github.com/HemaTechno/baseera-config/releases/download/apk/Baseera.apk",
+    "apkUrl": "https://github.com/HemaTechno/baseera-config/releases/download/apk/Baseera-1.1.198.apk",
     "apkUrlVersioned": "https://github.com/HemaTechno/baseera-config/releases/download/apk/Baseera-1.1.198.apk",
-    "notes": "تحديث جديد من بصيرة",
-    "force": false
+    "notes": "آية اليوم بقت آية مختارة بمعناها من التفسير الميسر، مع تحسينات في الأداء",
+    "force": false,
+    "enabled": true
   }
 }
