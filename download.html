@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>بصيرة — تحميل التطبيق</title>
+<meta name="description" content="تحميل تطبيق بصيرة: مواقيت الصلاة والأذان، المصحف الشريف، الأذكار، القبلة، والتسبيح. يعمل بدون إنترنت." />
+<meta name="theme-color" content="#06201C" />
+<style>
+  :root { --bg:#06201C; --bg2:#0A2A24; --txt:#EAF6F2; --muted:#8FB3AA; --teal:#4FE3BF; --gold:#E7C46A; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; padding:0; background:var(--bg); color:var(--txt); font-family:"Segoe UI","Noto Kufi Arabic","Tahoma",system-ui,sans-serif; }
+  body { min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:24px 18px 40px;
+         background:radial-gradient(120% 80% at 50% 0%, #0C3A31 0%, var(--bg) 55%, #041714 100%); }
+  .card { width:100%; max-width:460px; border-radius:28px; padding:26px 22px 22px; text-align:center;
+          background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+          border:1px solid rgba(79,227,191,.22); box-shadow:0 24px 60px rgba(0,0,0,.45); backdrop-filter:blur(14px); }
+  .logo { width:84px; height:84px; margin:0 auto 14px; border-radius:26px; display:flex; align-items:center; justify-content:center;
+          background:rgba(79,227,191,.10); border:1px solid rgba(79,227,191,.35); }
+  .logo svg { width:44px; height:44px; }
+  h1 { font-size:27px; margin:2px 0 6px; letter-spacing:.5px; }
+  .sub { color:var(--muted); font-size:14px; line-height:1.9; margin:0 0 20px; }
+  .btn { display:block; text-decoration:none; color:#04211B; font-weight:800; font-size:19px; padding:16px 18px; border-radius:20px;
+         background:linear-gradient(180deg, #6BF0D2, var(--teal)); box-shadow:0 12px 28px rgba(79,227,191,.28); }
+  .btn:active { transform:translateY(1px); }
+  .meta { color:var(--muted); font-size:12.5px; margin-top:12px; }
+  .meta b { color:var(--txt); font-weight:600; }
+  .steps { text-align:right; margin:22px 0 0; padding:16px 16px 6px; border-radius:20px; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.06); }
+  .steps h2 { font-size:14px; margin:0 0 10px; color:var(--gold); font-weight:700; }
+  .steps ol { margin:0; padding-inline-start:20px; color:#CFE7E0; font-size:13.5px; line-height:2.1; }
+  .note { color:var(--muted); font-size:12px; line-height:1.9; margin-top:18px; }
+  .badge { display:inline-block; margin-top:16px; padding:6px 12px; border-radius:999px; font-size:12px;
+           color:var(--teal); background:rgba(79,227,191,.10); border:1px solid rgba(79,227,191,.28); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#4FE3BF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 21V11a8 8 0 0 1 16 0v10"/>
+        <path d="M4 21h16"/>
+        <path d="M9 21v-5a3 3 0 0 1 6 0v5"/>
+        <path d="M12 3v2"/>
+      </svg>
+    </div>
+
+    <h1>بصيرة</h1>
+    <p class="sub">مواقيت الصلاة والأذان، المصحف الشريف، الأذكار، القبلة، والتسبيح.<br/>كل شيء يعمل بدون إنترنت.</p>
+
+    <a class="btn" id="dl" href="/apk" rel="nofollow">تحميل التطبيق</a>
+    <div class="meta" id="meta">الإصدار <b id="ver">—</b> · أندرويد · حوالي ٦٥ ميجا</div>
+
+    <div class="steps">
+      <h2>خطوات التثبيت</h2>
+      <ol>
+        <li>اضغط "تحميل التطبيق" واستنى الملف ينزل.</li>
+        <li>لو المتصفح حذّرك من الملف، اختار "تحميل" أو "Download anyway".</li>
+        <li>افتح الملف من التنزيلات، ولو ظهرت رسالة "تثبيت تطبيقات غير معروفة" اسمح للمتصفح بالتثبيت.</li>
+        <li>لو Play Protect قال "تطبيق غير معروف"، اختار "تثبيت على أي حال".</li>
+      </ol>
+    </div>
+
+    <div class="badge">مجاني · بدون حساب · بدون إعلانات</div>
+    <p class="note">التطبيق لأجهزة أندرويد فقط. لو حد عنده آيفون، مش هينفع يثبّته من هنا.</p>
+  </main>
+
+<script>
+  fetch('/config.json?t=' + Date.now())
+    .then(function (r) { return r.json(); })
+    .then(function (c) {
+      var u = c && c.update;
+      if (u && u.versionName) document.getElementById('ver').textContent = u.versionName;
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
