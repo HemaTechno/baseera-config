@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/download", "destination": "/download.html" },
+    { "source": "/apk", "destination": "/api/apk" }
+  ]
+}
