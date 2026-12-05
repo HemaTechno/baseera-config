@@ -31,12 +31,11 @@
   ],
   "announcements": [],
   "update": {
-    "versionCode": 197,
-    "versionName": "1.1.197",
-    "apkUrl": "https://github.com/HemaTechno/baseera-config/releases/download/apk/Baseera-1.1.197.apk",
-    "apkUrlVersioned": "https://github.com/HemaTechno/baseera-config/releases/download/apk/Baseera-1.1.197.apk",
-    "notes": "نسخة جديدة من بصيرة فيها عدّاد التحميلات وتحسينات في الأداء والاستقرار",
-    "force": false,
-    "enabled": true
+    "versionCode": 198,
+    "versionName": "1.1.198",
+    "apkUrl": "https://github.com/HemaTechno/baseera-config/releases/download/apk/Baseera.apk",
+    "apkUrlVersioned": "https://github.com/HemaTechno/baseera-config/releases/download/apk/Baseera-1.1.198.apk",
+    "notes": "تحديث جديد من بصيرة",
+    "force": false
   }
 }
