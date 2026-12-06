@@ -29,7 +29,15 @@
       "on": true
     }
   ],
-  "announcements": [],
+  "announcements": [
+    {
+      "id": "a1796577344724",
+      "title": "اللَّهُمَّ صَيِّبًا نَافِعًا",
+      "body": "اللَّهُمَّ صَيِّبًا نَافِعًا",
+      "date": "2026-12-06",
+      "notify": true
+    }
+  ],
   "update": {
     "versionCode": 198,
     "versionName": "1.1.198",
