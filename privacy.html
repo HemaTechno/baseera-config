@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سياسة الخصوصية — بصيرة</title>
+<style>
+  :root { --bg:#06201C; --card:#0d2b26; --fg:#F2F1E8; --muted:#9db3ad; --gold:#E8C87A; --green:#2FBF9B; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif; line-height:1.85; }
+  .wrap { max-width:820px; margin:0 auto; padding:32px 20px 72px; }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+  .logo { width:56px; height:56px; border-radius:14px; background:#0b3b35; display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:26px; border:1px solid #1d4a42; }
+  h1 { font-size:24px; margin:0; }
+  .sub { color:var(--muted); font-size:14px; margin:2px 0 0; }
+  h2 { font-size:19px; margin:32px 0 8px; color:var(--gold); }
+  h3 { font-size:16px; margin:20px 0 6px; }
+  p, li { font-size:15.5px; }
+  ul { padding-inline-start:22px; }
+  .card { background:var(--card); border:1px solid #17423a; border-radius:16px; padding:16px 18px; margin:14px 0; }
+  a { color:var(--green); }
+  .en { direction:ltr; text-align:left; border-top:1px solid #17423a; margin-top:48px; padding-top:24px; }
+  .en ul { padding-inline-start:22px; }
+  code { background:#0b3b35; padding:1px 6px; border-radius:6px; font-size:13px; }
+  footer { color:var(--muted); font-size:13px; margin-top:40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🕌</div>
+    <div>
+      <h1>سياسة الخصوصية — تطبيق بصيرة</h1>
+      <p class="sub">آخر تحديث: ٨ ديسمبر ٢٠٢٦</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <p>بصيرة تطبيق إسلامي لمواقيت الصلاة والأذان والمصحف والأذكار والقبلة. التطبيق مجاني، بلا إعلانات، وبلا حساب مستخدم، وكل بياناتك تبقى على هاتفك.</p>
+  </div>
+
+  <h2>١. لا يوجد حساب ولا تسجيل</h2>
+  <p>لا يطلب التطبيق بريدًا ولا رقم هاتف ولا كلمة مرور، ولا ينشئ حسابًا لك. لا نجمع اسمك ولا جهات اتصالك ولا رسائلك ولا صورك.</p>
+
+  <h2>٢. الموقع</h2>
+  <p>يُستخدم موقعك على جهازك فقط لحساب مواقيت الصلاة واتجاه القبلة. وعندما يحتاج التطبيق إلى اسم مدينتك في نص الإشعارات، يرسل الإحداثيات إلى خدمة OpenStreetMap Nominatim (<code>nominatim.openstreetmap.org</code>) ليعيد اسم المدينة. لا نحفظ إحداثياتك على أي سيرفر تابع لنا، ولا نستخدم موقعك لأي إعلان أو تحليل.</p>
+
+  <h2>٣. البيانات التي تُرسل فعليًا</h2>
+  <ul>
+    <li><strong>عدّاد تثبيت مجهول:</strong> عند أول تشغيل يُرسل مرة واحدة رقم عشوائي (٣٢ حرفًا) مع رقم إصدار التطبيق إلى <code>baseera-config.vercel.app</code>. لا يرتبط باسمك ولا برقمك ولا بمعرّف جهازك، ويُخزَّن على السيرفر بصيغة مُشفَّرة (hash).</li>
+    <li><strong>ملف إعدادات التطبيق:</strong> يقرأ التطبيق ملفًا عامًا فيه لافتات ورسالة الترحيب والتنبيهات، كأي موقع يُفتح في المتصفح.</li>
+    <li><strong>ملفات التلاوة:</strong> تُنزَّل من <code>cdn.mp3quran.net</code> و<code>cdn.islamic.network</code> و<code>everyayah.com</code> عند اختيارك التنزيل، ثم تُحفظ على هاتفك.</li>
+  </ul>
+
+  <h2>٤. البيانات المحفوظة على هاتفك</h2>
+  <p>الإعدادات، وسلسلة الصلوات، والورد، والأذكار، والملفات المنزّلة، ونسخة الإعدادات الاحتياطية: كلها على جهازك. نسخة الإعدادات ملف تكتبه أنت في مجلد على هاتفك، ولا تُرفع إلى أي مكان.</p>
+
+  <h2>٥. الأذونات ولماذا</h2>
+  <ul>
+    <li><strong>الموقع:</strong> مواقيت الصلاة واتجاه القبلة.</li>
+    <li><strong>الإشعارات:</strong> تنبيهات الصلوات والأذكار.</li>
+    <li><strong>المنبهات الدقيقة:</strong> ليرن الأذان في وقته بالثانية.</li>
+    <li><strong>العرض فوق التطبيقات:</strong> شاشة الصلاة عند دخول الوقت فقط، وتُغلق بضغطة.</li>
+    <li><strong>الشاشة الكاملة:</strong> ليظهر الأذان على شاشة القفل.</li>
+    <li><strong>تجاوز تحسين البطارية (اختياري):</strong> ليعمل الأذان والتطبيق مغلق.</li>
+    <li><strong>الوصول إلى وضع عدم الإزعاج (اختياري):</strong> ليسمعك الأذان وأنت على الصامت، إن فعّلته أنت.</li>
+    <li><strong>التخزين:</strong> حفظ نسخة الإعدادات وملفات التلاوة.</li>
+    <li><strong>العمل بعد إعادة التشغيل:</strong> لإعادة ضبط مواعيد الأذان بعد تشغيل الهاتف.</li>
+  </ul>
+
+  <h2>٦. لا إعلانات ولا بيع بيانات</h2>
+  <p>لا يوجد في التطبيق أي إعلان، ولا أي أداة تحليل أو تتبّع، ولا نبيع بياناتك ولا نتاجر بها، ولا نشاركها مع أي طرف ثالث غير الخدمات المذكورة أعلاه.</p>
+
+  <h2>٧. الأطفال</h2>
+  <p>التطبيق مناسب لكل الأعمار، ولا يجمع بيانات شخصية عن الأطفال، ولا يحتوي إعلانات أو مشتريات.</p>
+
+  <h2>٨. حقوقك</h2>
+  <p>تحذف كل ما في التطبيق بمسح بيانات التطبيق أو إلغاء تثبيته. ولأي طلب يتعلق ببياناتك (حذف، تعديل، تصدير) أو أي سؤال عن الخصوصية، راسلنا:</p>
+  <ul>
+    <li>البريد: <a href="mailto:hematechxyz@gmail.com">hematechxyz@gmail.com</a></li>
+    <li>فيسبوك: <a href="https://www.facebook.com/ibrahim.sobhy.5099" rel="noopener">صفحة المطوّر</a></li>
+  </ul>
+
+  <h2>٩. تغييرات على هذه السياسة</h2>
+  <p>إذا تغيّرت السياسة نُحدّث تاريخها في أعلى الصفحة، وتظهر التغييرات الجوهرية في التطبيق أو في صفحة المتجر.</p>
+
+  <p>المطوّر: إبراهيم منصور — مطوّر فرد، مصر.</p>
+
+  <div class="en">
+    <h1>Privacy Policy — Baseera</h1>
+    <p class="sub">Last updated: 8 December 2026</p>
+    <p>Baseera is a free Islamic app for prayer times, adhan, the Quran, adhkar and qibla. It has no ads, no user account, and keeps your data on your phone.</p>
+    <h3>No account</h3>
+    <p>No email, phone number or password is requested. We do not collect your name, contacts, messages or photos.</p>
+    <h3>Location</h3>
+    <p>Your location is used on the device to calculate prayer times and the qibla direction. When a city name is needed for a notification, the coordinates are sent to OpenStreetMap Nominatim (<code>nominatim.openstreetmap.org</code>) and the name is returned. Coordinates are not stored on any server of ours and are never used for advertising or analytics.</p>
+    <h3>What is actually sent</h3>
+    <ul>
+      <li><strong>Anonymous install counter:</strong> on first launch, one random 32-character ID plus the app version is sent once to <code>baseera-config.vercel.app</code>. It is not linked to your name, phone number or device identifier, and is stored hashed.</li>
+      <li><strong>App configuration file:</strong> a public JSON file with banners, the welcome message and announcements is read, like any web page.</li>
+      <li><strong>Recitation audio:</strong> downloaded from <code>cdn.mp3quran.net</code>, <code>cdn.islamic.network</code> and <code>everyayah.com</code> when you choose to download, then stored on your phone.</li>
+    </ul>
+    <h3>Stored on your device</h3>
+    <p>Settings, prayer streak, daily ward, adhkar progress, downloaded audio, and the settings backup file. The backup is a file you write to a folder on your phone; it is never uploaded anywhere.</p>
+    <h3>Permissions and why</h3>
+    <ul>
+      <li><strong>Location:</strong> prayer times and qibla.</li>
+      <li><strong>Notifications:</strong> prayer and adhkar alerts.</li>
+      <li><strong>Exact alarms:</strong> the adhan fires at the exact minute.</li>
+      <li><strong>Display over other apps:</strong> the prayer screen at prayer time only; it closes with one tap.</li>
+      <li><strong>Full-screen intent:</strong> show the adhan on the lock screen.</li>
+      <li><strong>Ignore battery optimizations (optional):</strong> keep the adhan working with the app closed.</li>
+      <li><strong>Do Not Disturb access (optional):</strong> play the adhan in silent mode, only if you turn it on.</li>
+      <li><strong>Storage:</strong> save the settings backup and recitation files.</li>
+      <li><strong>Run after restart:</strong> re-schedule adhan alarms after the phone restarts.</li>
+    </ul>
+    <h3>No ads, no selling</h3>
+    <p>There are no ads and no analytics or tracking SDKs. We do not sell or trade your data and do not share it with third parties beyond the services listed above.</p>
+    <h3>Children</h3>
+    <p>The app is suitable for all ages, collects no personal data from children, and contains no ads or purchases.</p>
+    <h3>Your rights</h3>
+    <p>You can delete everything by clearing the app's data or uninstalling it. For any privacy request (deletion, correction, export) contact <a href="mailto:hematechxyz@gmail.com">hematechxyz@gmail.com</a>.</p>
+    <p>Developer: Ibrahim Mansour, individual developer, Egypt.</p>
+  </div>
+
+  <footer>بصيرة — github.com/HemaTechno/baseera-privacy</footer>
+</div>
+</body>
+</html>
