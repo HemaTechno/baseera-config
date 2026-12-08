@@ -46,5 +46,10 @@
     "notes": "آية اليوم بقت آية مختارة بمعناها من التفسير الميسر، مع تحسينات في الأداء",
     "force": false,
     "enabled": true
+  },
+  "groups": {
+    "defaultLimit": 10,
+    "maxLimit": 25,
+    "ownerCanChange": true
   }
 }
