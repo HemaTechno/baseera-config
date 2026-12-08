@@ -109,6 +109,7 @@
     <button class="tab" data-tab="ann">الإعلانات والإشعارات</button>
     <button class="tab" data-tab="update">التحديث</button>
     <button class="tab" data-tab="welcome">شاشة الترحيب</button>
+    <button class="tab" data-tab="groups">المجموعات</button>
     <button class="tab" data-tab="stats">الإحصائيات</button>
   </div>
 
@@ -158,6 +159,17 @@
     <p class="hint">لو غيّرت المعرّف، الشاشة هتظهر تاني لكل المستخدمين.</p>
   </div>
 
+  <div class="card hidden" id="tab-groups">
+    <h2><span class="dot"></span> المجموعات (الورد مع الأصحاب)</h2>
+    <div class="row c2">
+      <div><label>الحد الافتراضي لعدد الأعضاء</label><input id="g-def" type="number" min="5" max="25" /></div>
+      <div><label>أقصى حد مسموح (مش ممكن حد يعدّيه)</label><input id="g-max" type="number" min="5" max="25" /></div>
+    </div>
+    <label><input id="g-own" type="checkbox" style="width:auto;margin-inline-end:8px" /> يسمح لمنشئ المجموعة يغيّر الحد</label>
+    <p class="hint">الحد الافتراضي بيتطبّق على أي مجموعة جديدة. لو منشئ المجموعة مسموح له، بيقدر يحرّك الحد جوه المدى من ٥ لأقصى حد هنا بس. السيرفر هو اللي بيطبّق الحدين، فالتطبيق لوحده مايقدرش يتخطّاهم. لو قفلت السماح، زرار تغيير الحد بيختفي من كارت المجموعة. الحد المطلق ٢٥ ومش بيتغيّر من هنا.</p>
+    <p class="hint">لو قلّلت أقصى حد تحت عدد أعضاء مجموعة موجودة، الأعضاء الحاليين بيفضلوا، بس محدش جديد بيدخل لحد ما العدد ينزل تحت الحد.</p>
+  </div>
+
   <div class="card hidden" id="tab-stats">
     <h2><span class="dot"></span> الإحصائيات</h2>
     <div class="row c2">
@@ -173,7 +185,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const SS = 'baseera_admin_pw';
-let cfg = { welcome: {}, banners: [], announcements: [], update: {} };
+let cfg = { welcome: {}, banners: [], announcements: [], update: {}, groups: { defaultLimit: 10, maxLimit: 25, ownerCanChange: true } };
 let sha = null;
 
 const status = (msg, kind) => { const el = $('status'); el.textContent = msg || ''; el.className = 'status' + (kind ? ' ' + kind : ''); };
@@ -204,6 +216,7 @@ async function load() {
     if (!res.ok) throw new Error('تعذّر تحميل الملف (' + res.status + ')');
     const data = await res.json();
     cfg = { welcome: {}, banners: [], announcements: [], update: {}, ...data };
+    cfg.groups = { defaultLimit: 10, maxLimit: 25, ownerCanChange: true, ...(data.groups || {}) };
     cfg.banners = cfg.banners || [];
     cfg.announcements = cfg.announcements || [];
     render();
@@ -211,8 +224,19 @@ async function load() {
   } catch (e) { status(e.message, 'err'); }
 }
 
+function checkGroups() {
+  const g = cfg.groups || {};
+  const def = Math.round(Number(g.defaultLimit)), max = Math.round(Number(g.maxLimit));
+  if (!(def >= 5 && def <= 25)) return 'الحد الافتراضي لازم يكون بين ٥ و ٢٥';
+  if (!(max >= 5 && max <= 25)) return 'أقصى حد لازم يكون بين ٥ و ٢٥';
+  if (def > max) return 'الحد الافتراضي مايقدرش يعدّي أقصى حد';
+  return '';
+}
+
 async function save() {
   try {
+    const bad = checkGroups();
+    if (bad) return status(bad, 'err');
     status('جاري الحفظ…');
     const res = await fetch('/api/save', { method: 'POST', headers: headers(), body: JSON.stringify(cfg) });
     const j = await res.json().catch(() => ({}));
@@ -305,7 +329,14 @@ function renderWelcome() {
   $('w-btn').value = w.button || '';
 }
 
-function render() { renderBanners(); renderAnns(); renderUpdate(); renderWelcome(); }
+const GROUP_DEFAULTS = { defaultLimit: 10, maxLimit: 25, ownerCanChange: true };
+function renderGroups() {
+  const g = cfg.groups || (cfg.groups = { ...GROUP_DEFAULTS });
+  $('g-def').value = g.defaultLimit != null ? g.defaultLimit : GROUP_DEFAULTS.defaultLimit;
+  $('g-max').value = g.maxLimit != null ? g.maxLimit : GROUP_DEFAULTS.maxLimit;
+  $('g-own').checked = g.ownerCanChange !== false;
+}
+function render() { renderBanners(); renderAnns(); renderUpdate(); renderWelcome(); renderGroups(); }
 
 const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -363,7 +394,7 @@ document.querySelectorAll('.tab').forEach((t) => {
   t.onclick = () => {
     document.querySelectorAll('.tab').forEach((x) => x.classList.remove('on'));
     t.classList.add('on');
-    ['banners', 'ann', 'update', 'welcome', 'stats'].forEach((k) => $('tab-' + k).classList.toggle('hidden', k !== t.dataset.tab));
+    ['banners', 'ann', 'update', 'welcome', 'groups', 'stats'].forEach((k) => $('tab-' + k).classList.toggle('hidden', k !== t.dataset.tab));
     if (t.dataset.tab === 'stats') loadStats();
   };
 });
@@ -378,6 +409,10 @@ $('w-id').oninput = (e) => { cfg.welcome.id = e.target.value; };
 $('w-title').oninput = (e) => { cfg.welcome.title = e.target.value; };
 $('w-body').oninput = (e) => { cfg.welcome.body = e.target.value; };
 $('w-btn').oninput = (e) => { cfg.welcome.button = e.target.value; };
+const grp = () => cfg.groups || (cfg.groups = { ...GROUP_DEFAULTS });
+$('g-def').oninput = (e) => { grp().defaultLimit = Math.round(Number(e.target.value)) || 0; };
+$('g-max').oninput = (e) => { grp().maxLimit = Math.round(Number(e.target.value)) || 0; };
+$('g-own').onchange = (e) => { grp().ownerCanChange = e.target.checked; };
 
 load();
 </script>
