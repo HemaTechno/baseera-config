@@ -26,6 +26,17 @@ module.exports = async (req, res) => {
   try { if (typeof body === 'string') body = JSON.parse(body); } catch { return res.status(400).json({ error: 'JSON غير صالح' }); }
   if (!body || typeof body !== 'object' || Array.isArray(body)) return res.status(400).json({ error: 'محتوى غير صالح' });
 
+  // Group limits are enforced by the ward server, which reads this file, so a bad value is
+  // refused here instead of being saved. 25 is the hard maximum and is not editable.
+  if (body.groups !== undefined) {
+    const g = body.groups || {};
+    const def = Math.round(Number(g.defaultLimit)), max = Math.round(Number(g.maxLimit));
+    if (!(def >= 5 && def <= 25) || !(max >= 5 && max <= 25) || def > max) {
+      return res.status(400).json({ error: 'حدود المجموعات غلط: لازم بين ٥ و ٢٥ والافتراضي مايعدّيش الأقصى' });
+    }
+    body.groups = { defaultLimit: def, maxLimit: max, ownerCanChange: g.ownerCanChange !== false };
+  }
+
   const api = `https://api.github.com/repos/${REPO}/contents/config.json`;
   try {
     const g = await fetch(`${api}?ref=${BRANCH}`, { headers: gh(token) });
